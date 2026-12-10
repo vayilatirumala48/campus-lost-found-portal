@@ -1,0 +1,13 @@
+{
+  "info": { "name": "Campus Lost and Found Portal", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "item": [
+    { "name": "Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/api/health" } },
+    { "name": "Get All Items", "request": { "method": "GET", "url": "{{baseUrl}}/api/items" } },
+    { "name": "Filter Lost Accessories", "request": { "method": "GET", "url": "{{baseUrl}}/api/items?type=lost&category=Accessories" } },
+    { "name": "Create Lost Item", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Black Calculator\",\n  \"type\": \"lost\",\n  \"category\": \"Books\",\n  \"location\": \"Exam Hall 3\",\n  \"description\": \"Scientific calculator\",\n  \"contact\": \"student@saiuniversity.edu\",\n  \"date\": \"2026-12-10\"\n}" }, "url": "{{baseUrl}}/api/items" } },
+    { "name": "Update Item Status", "request": { "method": "PATCH", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\"status\":\"resolved\"}" }, "url": "{{baseUrl}}/api/items/item-sample-1/status" } },
+    { "name": "Submit Claim", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Student Test\",\n  \"contact\": \"student2@saiuniversity.edu\",\n  \"proof\": \"It has a sticker\"\n}" }, "url": "{{baseUrl}}/api/items/item-sample-1/claims" } },
+    { "name": "Get Stats", "request": { "method": "GET", "url": "{{baseUrl}}/api/stats" } }
+  ],
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:3000" }]
+}
