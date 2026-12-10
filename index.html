@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#153a32">
+  <title>Campus Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><i data-lucide="key-round"></i></div>
+      <div><strong>Campus</strong><span>Lost & Found</span></div>
+    </div>
+    <nav aria-label="Main navigation">
+      <button class="nav-link active" data-view="browse">Browse</button>
+      <button class="nav-link" data-view="how">How it works</button>
+    </nav>
+    <button class="primary-btn" id="openReport"><i data-lucide="plus"></i><span>Report item</span></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">SAI UNIVERSITY COMMUNITY</p>
+        <h1>Lost something?<br><em>Let’s find it.</em></h1>
+        <p class="hero-copy">Search reported items across campus or help a fellow student by reporting something you found.</p>
+        <div class="searchbar">
+          <i data-lucide="search"></i>
+          <input id="searchInput" type="search" placeholder="Search by item, place, or category">
+          <button id="searchButton" aria-label="Search">Search</button>
+        </div>
+      </div>
+      <aside class="hero-stats" aria-label="Portal statistics">
+        <div><strong id="totalStat">0</strong><span>Items reported</span></div>
+        <div><strong id="resolvedStat">0</strong><span>Successfully reunited</span></div>
+      </aside>
+    </section>
+
+    <section class="browse-section" id="browseSection">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow dark">CAMPUS DIRECTORY</p>
+          <h2>Recent reports</h2>
+        </div>
+        <div class="segmented" aria-label="Filter by report type">
+          <button class="active" data-type="">All</button>
+          <button data-type="lost">Lost</button>
+          <button data-type="found">Found</button>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label><span>Category</span><select id="categoryFilter"><option value="">All categories</option><option>Electronics</option><option>Accessories</option><option>Documents</option><option>Clothing</option><option>Keys</option><option>Books</option><option>Other</option></select></label>
+        <label><span>Status</span><select id="statusFilter"><option value="">Any status</option><option value="open">Open</option><option value="claimed">Claimed</option><option value="resolved">Resolved</option></select></label>
+        <button class="text-btn" id="clearFilters">Clear filters</button>
+      </div>
+
+      <div id="itemsGrid" class="items-grid" aria-live="polite"></div>
+      <div id="emptyState" class="empty-state" hidden>
+        <i data-lucide="package-search"></i>
+        <h3>No reports found</h3>
+        <p>Try changing your search or filters.</p>
+      </div>
+    </section>
+
+    <section class="how-section" id="howSection" hidden>
+      <p class="eyebrow dark">SIMPLE & SECURE</p>
+      <h2>From lost to found in three steps</h2>
+      <div class="steps">
+        <article><span>01</span><i data-lucide="clipboard-plus"></i><h3>Report it</h3><p>Share a clear description, location, date, and a way to contact you.</p></article>
+        <article><span>02</span><i data-lucide="search-check"></i><h3>Search & connect</h3><p>Use campus filters to find a matching item or submit a claim.</p></article>
+        <article><span>03</span><i data-lucide="shield-check"></i><h3>Verify & collect</h3><p>Owners verify identifying details before the item is marked resolved.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="reportModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+      <div class="modal-header"><div><p class="eyebrow dark">NEW REPORT</p><h2 id="reportTitle">Report an item</h2></div><button class="icon-btn" id="closeReport" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="reportForm">
+        <div class="type-picker"><label><input type="radio" name="type" value="lost" checked><span><i data-lucide="circle-alert"></i>I lost it</span></label><label><input type="radio" name="type" value="found"><span><i data-lucide="hand-heart"></i>I found it</span></label></div>
+        <div class="form-grid">
+          <label>Item title<input name="title" required placeholder="e.g. Black wireless earbuds"></label>
+          <label>Category<select name="category" required><option value="">Choose category</option><option>Electronics</option><option>Accessories</option><option>Documents</option><option>Clothing</option><option>Keys</option><option>Books</option><option>Other</option></select></label>
+          <label>Location<input name="location" required placeholder="Building or area"></label>
+          <label>Date<input name="date" type="date" required></label>
+          <label class="full">Description<textarea name="description" required rows="3" placeholder="Add identifying details"></textarea></label>
+          <label class="full">Contact email<input name="contact" type="email" required placeholder="you@saiuniversity.edu"></label>
+          <label class="full">Image URL <small>(optional)</small><input name="imageUrl" type="url" placeholder="https://example.com/photo.jpg"></label>
+        </div>
+        <button class="primary-btn submit-btn" type="submit">Submit report</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="claimModal" hidden>
+    <section class="modal compact" role="dialog" aria-modal="true" aria-labelledby="claimTitle">
+      <div class="modal-header"><div><p class="eyebrow dark">CLAIM REQUEST</p><h2 id="claimTitle">Verify ownership</h2></div><button class="icon-btn" id="closeClaim" aria-label="Close"><i data-lucide="x"></i></button></div>
+      <form id="claimForm">
+        <input type="hidden" name="itemId">
+        <div class="form-grid"><label>Name<input name="name" required></label><label>Contact<input name="contact" required></label><label class="full">Proof of ownership<textarea name="proof" required rows="4" placeholder="Describe identifiable details or serial number"></textarea></label></div>
+        <button class="primary-btn submit-btn" type="submit">Submit claim</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

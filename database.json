@@ -1,0 +1,44 @@
+{
+  "items": [
+    {
+      "id": "item-sample-1",
+      "title": "Blue Hydro Flask",
+      "type": "lost",
+      "category": "Accessories",
+      "location": "Central Library, 2nd Floor",
+      "description": "A blue insulated bottle with a white campus sticker near the base.",
+      "contact": "alex.student@saiuniversity.edu",
+      "date": "2026-11-24",
+      "imageUrl": "",
+      "status": "open",
+      "createdAt": "2026-11-24T09:30:00.000Z"
+    },
+    {
+      "id": "item-sample-2",
+      "title": "Silver Laptop Charger",
+      "type": "found",
+      "category": "Electronics",
+      "location": "Technology Lab B",
+      "description": "Dell 65W USB-C charger found beside workstation 12.",
+      "contact": "lab.helpdesk@saiuniversity.edu",
+      "date": "2026-11-25",
+      "imageUrl": "",
+      "status": "open",
+      "createdAt": "2026-11-25T14:10:00.000Z"
+    },
+    {
+      "id": "item-sample-3",
+      "title": "Student ID Card",
+      "type": "found",
+      "category": "Documents",
+      "location": "Main Cafeteria",
+      "description": "Student ID card found near table 8. Name hidden for privacy.",
+      "contact": "student.services@saiuniversity.edu",
+      "date": "2026-11-26",
+      "imageUrl": "",
+      "status": "resolved",
+      "createdAt": "2026-11-26T11:45:00.000Z"
+    }
+  ],
+  "claims": []
+}
